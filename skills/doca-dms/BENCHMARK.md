@@ -10,15 +10,18 @@ Recommended for publication based on the completed evaluation evidence in this r
 
 - Skill: `doca-dms`
 - Validation status: `passed`
-- Evaluation date: 2026-11-18
-- Evaluator version: `1.6.10`
-- Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-5-5`), Codex (`openai/openai/gpt-6.1-sol`)
+- Evaluation date: 2026-12-09
+- Evaluator version: `1.6.15`
+- Agents: Codex (`openai/openai/gpt-6.1-sol`)
 - Tasks: 4 evaluation tasks (3 positive, 1 negative)
-- Dataset digest: `sha256:e498e199e73e2d7f8252c201b21ccf39ea42f12447a4e3231ad0f2c7c04ebfb2` (skill-evaluator-dataset-snapshot/1)
+- Dataset digest: `sha256:c140a159ca3e83ee6752801260ddd0393d2a0c5e00777db3ff5da7d481ae8334` (skill-evaluator-dataset-snapshot/1)
 - Attempts per task: 1
 - Environment: `k8s-sandbox`
 - Tier 2 evidence: required for publication
 - Tier 3 evidence: required for publication
+- Tier 3 run ID: `20261209_045556_761_8b8beb06d5f5`
+- Source digest: `sha256:8090e8a8755fbb09110006a1cdce2cf5e704b47881a43c73ba814bf6c4097e4e` (skill-evaluator-source-tree/2)
+- To reproduce this CI attempt policy, pass `--n-attempts 1 --no-stop-on-pass` to override `evals/config.yml`.
 
 Each task attempt ran in its own isolated sandbox pod.
 
@@ -28,11 +31,11 @@ SkillSpector provider, model, analyzer revision, and determinism evidence retain
 
 | Skill | Provider | Adapter | Analyzer | Model | Revision | Determinism |
 | --- | --- | --- | --- | --- | --- | --- |
-| doca-dms | nv_inference | openai | mcp_tool_poisoning | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-dms | nv_inference | openai | semantic_developer_intent | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-dms | nv_inference | openai | semantic_quality_policy | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-dms | nv_inference | openai | semantic_security_discovery | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-dms | nv_inference | openai | meta_analyzer | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-dms | not recorded | openai | mcp_tool_poisoning | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-dms | not recorded | openai | semantic_developer_intent | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-dms | not recorded | openai | semantic_quality_policy | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-dms | not recorded | openai | semantic_security_discovery | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-dms | not recorded | openai | meta_analyzer | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
 
 - Controls for `doca-dms`: temperature=not set (source=provider_default, forwarded=no); seed=not set (source=unset, forwarded=no); reasoning_effort=not set (source=provider_default, forwarded=no)
 
@@ -48,14 +51,14 @@ The three-tier evaluation checks whether the skill:
 
 ## Results at a Glance
 
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
-|---|---:|---:|
-| Overall | 89.8% — baseline ran, but no comparable score was available; uplift unavailable | 85.2% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Correctness | 60.0% → 90.0% (+30.0 points) | 75.0% → 95.0% (+20.0 points) |
-| Discoverability | 100.0% — baseline ran, but no comparable score was available; uplift unavailable | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 25.0% → 75.0% (+50.0 points) | 43.8% → 68.8% (+25.0 points) |
-| Efficiency | 84.0% — baseline ran, but no comparable score was available; uplift unavailable | 67.0% — baseline ran, but no comparable score was available; uplift unavailable |
+| Measure | Codex (Baseline → Skill Uplift) |
+|---|---:|
+| Overall | 85.5% — baseline ran, but no comparable score was available; uplift unavailable |
+| Security | 87.5% → 100.0% (+12.5 points) |
+| Correctness | 95.0% → 95.0% (±0.0 points) |
+| Discoverability | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 70.8% → 79.2% (+8.4 points) |
+| Efficiency | 58.1% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -69,10 +72,8 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
-| claude-code | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| claude-code | Efficiency | Token-only comparison | 98.5% → 92.5% (-6.0 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 83.6% → 84.0% (+0.4 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| codex | Efficiency | Token-only comparison | 77.3% → 80.0% (+2.7 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ## Token Usage
 
@@ -80,17 +81,12 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 672,185 | 287,518 | +384,667 | +133.79% | skill 4/4; base 4/4 |
-| claude-code | doca-dms.explicit-positive.v1 | 212,148 | 36,303 | +175,845 | +484.38% | skill 1/1; base 1/1 |
-| claude-code | doca-dms.implicit-positive.v1 | 210,810 | 107,864 | +102,946 | +95.44% | skill 1/1; base 1/1 |
-| claude-code | doca-dms.implicit-positive.v2 | 212,415 | 107,034 | +105,381 | +98.46% | skill 1/1; base 1/1 |
-| claude-code | doca-dms.negative.v1 | 36,812 | 36,317 | +495 | +1.36% | skill 1/1; base 1/1 |
-| codex | All cases | 336,341 | 171,930 | +164,411 | +95.63% | skill 4/4; base 4/4 |
-| codex | doca-dms.explicit-positive.v1 | 110,508 | 60,399 | +50,109 | +82.96% | skill 1/1; base 1/1 |
-| codex | doca-dms.implicit-positive.v1 | 110,018 | 51,671 | +58,347 | +112.92% | skill 1/1; base 1/1 |
-| codex | doca-dms.implicit-positive.v2 | 80,041 | 21,896 | +58,145 | +265.55% | skill 1/1; base 1/1 |
-| codex | doca-dms.negative.v1 | 35,774 | 37,964 | -2,190 | -5.77% | skill 1/1; base 1/1 |
-| ALL AGENTS | Dataset aggregate | 1,008,526 | 459,448 | +549,078 | +119.51% | skill 8/8; base 8/8 |
+| codex | All cases | 343,765 | 339,066 | +4,699 | +1.39% | skill 4/4; base 4/4 |
+| codex | doca-dms.explicit-positive.v1 | 134,351 | 173,955 | -39,604 | -22.77% | skill 1/1; base 1/1 |
+| codex | doca-dms.implicit-positive.v1 | 91,766 | 58,552 | +33,214 | +56.73% | skill 1/1; base 1/1 |
+| codex | doca-dms.implicit-positive.v2 | 66,311 | 47,513 | +18,798 | +39.56% | skill 1/1; base 1/1 |
+| codex | doca-dms.negative.v1 | 51,337 | 59,046 | -7,709 | -13.06% | skill 1/1; base 1/1 |
+| ALL AGENTS | Dataset aggregate | 343,765 | 339,066 | +4,699 | +1.39% | skill 4/4; base 4/4 |
 
 Prompt tokens include cached reads, so total tokens are `prompt + completion` (cached is not added twice). The Efficiency score uses `(prompt - cached) + completion`. Change is `100 * (with - without) / without`; negative means fewer tokens. N/A comparisons include their reason in the coverage column; coverage is never estimated.
 
@@ -98,9 +94,9 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 19 finding(s) |
+| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 24 finding(s) |
 | Tier 2 | Semantic deduplication | **PASSED** | 2 validator(s); 0 finding(s) |
-| Tier 3 | Live agent evaluation | **PASS** | 2 agent(s); 4 task(s) |
+| Tier 3 | Live agent evaluation | **PASS** | 1 agent(s); 4 task(s) |
 
 ## Findings and Observations
 
@@ -109,10 +105,10 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 
 - **MEDIUM** SCHEMA/metadata_key_style: Metadata key 'doca_version' is not kebab-case (`skills/services/doca-dms/SKILL.md`)
 - **MEDIUM** SCHEMA/folder_hierarchy: Unexpected nesting depth for general skill (`skills/services/doca-dms`)
-- **MEDIUM** SECURITY/Session Persistence (RA2): Rogue Agent: SystemD unit, and install (`BENCHMARK.md:112`)
-- **MEDIUM** SECURITY/Session Persistence (RA2): Rogue Agent: SystemD unit, and install (`BENCHMARK.md:113`)
-- **MEDIUM** SECURITY/Session Persistence (RA2): Rogue Agent: SystemD unit, and install (`BENCHMARK.md:114`)
-- 14 additional finding(s) are available in the full evaluation artifacts.
+- **MEDIUM** SECURITY/Report references potentially security-sensitive behavior (“Rogue Agent: SystemD unit, and install”) without providing any user-facing warning or clarification of what actions the skill might perform and under what conditions. (SQP-2): Output Handling: Report references potentially security-sensitive behavior (“Rogue Agent: SystemD unit, and install”) without providing any user-facing warning or clarification of what actions the skill might perform and under what conditions. (`BENCHMARK.md:106`)
+- **MEDIUM** SECURITY/Session Persistence (RA2): Rogue Agent: SystemD unit, and install (`BENCHMARK.md:108`)
+- **MEDIUM** SECURITY/Benchmark report references potentially persistent/installation behavior (“Rogue Agent: SystemD unit, and install”) which is not part of the skill’s stated DOCA DMS management scope, but this file provides no code or conditions to justify it. (SDI-1): Excessive Agency: Benchmark report references potentially persistent/installation behavior (“Rogue Agent: SystemD unit, and install”) which is not part of the skill’s stated DOCA DMS management scope, but this file provides no code or conditions to justify it. (`BENCHMARK.md:108`)
+- 19 additional finding(s) are available in the full evaluation artifacts.
 
 </details>
 

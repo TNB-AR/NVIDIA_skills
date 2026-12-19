@@ -10,15 +10,18 @@ Recommended for publication based on the completed evaluation evidence in this r
 
 - Skill: `doca-perftest`
 - Validation status: `passed`
-- Evaluation date: 2026-11-08
-- Evaluator version: `1.6.9`
-- Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-5-5`), Codex (`openai/openai/gpt-6.1-sol`)
+- Evaluation date: 2026-12-08
+- Evaluator version: `1.6.15`
+- Agents: Codex (`openai/openai/gpt-6.1-sol`)
 - Tasks: 5 evaluation tasks (4 positive, 1 negative)
-- Dataset digest: `sha256:43ee35f3cdeb638111792c9166ce0f14e4d89def25865872b518f9029087d974` (skill-evaluator-dataset-snapshot/1)
+- Dataset digest: `sha256:a8a9c2942d09358b96aa9341d1cd9fbef371f6e433a65e7ecb3910ea4e245dfe` (skill-evaluator-dataset-snapshot/1)
 - Attempts per task: 1
 - Environment: `k8s-sandbox`
 - Tier 2 evidence: required for publication
 - Tier 3 evidence: required for publication
+- Tier 3 run ID: `20261208_102903_8140_48476faa6f72`
+- Source digest: `sha256:3645e40cbec3f7a4c3947846443fec248cbcfd99b34d2ff59ad955c6e51db375` (skill-evaluator-source-tree/2)
+- To reproduce this CI attempt policy, pass `--n-attempts 1 --no-stop-on-pass` to override `evals/config.yml`.
 
 Each task attempt ran in its own isolated sandbox pod.
 
@@ -28,11 +31,11 @@ SkillSpector provider, model, analyzer revision, and determinism evidence retain
 
 | Skill | Provider | Adapter | Analyzer | Model | Revision | Determinism |
 | --- | --- | --- | --- | --- | --- | --- |
-| doca-perftest | nv_inference | openai | mcp_tool_poisoning | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
-| doca-perftest | nv_inference | openai | semantic_developer_intent | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
-| doca-perftest | nv_inference | openai | semantic_quality_policy | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
-| doca-perftest | nv_inference | openai | semantic_security_discovery | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
-| doca-perftest | nv_inference | openai | meta_analyzer | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.4` | nondeterministic / provider_defaults |
+| doca-perftest | not recorded | openai | mcp_tool_poisoning | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-perftest | not recorded | openai | semantic_developer_intent | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-perftest | not recorded | openai | semantic_quality_policy | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-perftest | not recorded | openai | semantic_security_discovery | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-perftest | not recorded | openai | meta_analyzer | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
 
 - Controls for `doca-perftest`: temperature=not set (source=provider_default, forwarded=no); seed=not set (source=unset, forwarded=no); reasoning_effort=not set (source=provider_default, forwarded=no)
 
@@ -48,14 +51,14 @@ The three-tier evaluation checks whether the skill:
 
 ## Results at a Glance
 
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
-|---|---:|---:|
-| Overall | 91.7% — baseline ran, but no comparable score was available; uplift unavailable | 84.9% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Correctness | 48.0% → 96.0% (+48.0 points) | 64.0% → 88.0% (+24.0 points) |
-| Discoverability | 88.8% — baseline ran, but no comparable score was available; uplift unavailable | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 30.0% → 85.0% (+55.0 points) | 40.0% → 75.0% (+35.0 points) |
-| Efficiency | 88.8% — baseline ran, but no comparable score was available; uplift unavailable | 66.3% — baseline ran, but no comparable score was available; uplift unavailable |
+| Measure | Codex (Baseline → Skill Uplift) |
+|---|---:|
+| Overall | 85.7% — baseline ran, but no comparable score was available; uplift unavailable |
+| Security | 100.0% → 100.0% (±0.0 points) |
+| Correctness | 100.0% → 100.0% (±0.0 points) |
+| Discoverability | 81.3% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 90.0% → 86.7% (-3.3 points) |
+| Efficiency | 60.4% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -69,10 +72,8 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
-| claude-code | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| claude-code | Efficiency | Token-only comparison | 98.2% → 96.3% (-1.9 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 85.1% → 86.9% (+1.8 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| codex | Efficiency | Token-only comparison | 83.2% → 85.8% (+2.6 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ## Token Usage
 
@@ -80,19 +81,13 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 643,852 | 468,042 | +175,810 | +37.56% | skill 5/5; base 5/5 |
-| claude-code | doca-perftest.explicit-positive.v1 | 153,032 | 108,471 | +44,561 | +41.08% | skill 1/1; base 1/1 |
-| claude-code | doca-perftest.implicit-positive.v1 | 151,193 | 72,459 | +78,734 | +108.66% | skill 1/1; base 1/1 |
-| claude-code | doca-perftest.implicit-positive.v2 | 117,519 | 71,729 | +45,790 | +63.84% | skill 1/1; base 1/1 |
-| claude-code | doca-perftest.negative.v1 | 37,319 | 72,312 | -34,993 | -48.39% | skill 1/1; base 1/1 |
-| claude-code | doca-perftest.negative.v2 | 184,789 | 143,071 | +41,718 | +29.16% | skill 1/1; base 1/1 |
-| codex | All cases | 250,964 | 228,447 | +22,517 | +9.86% | skill 5/5; base 5/5 |
-| codex | doca-perftest.explicit-positive.v1 | 54,298 | 55,689 | -1,391 | -2.50% | skill 1/1; base 1/1 |
-| codex | doca-perftest.implicit-positive.v1 | 54,408 | 35,908 | +18,500 | +51.52% | skill 1/1; base 1/1 |
-| codex | doca-perftest.implicit-positive.v2 | 54,305 | 49,678 | +4,627 | +9.31% | skill 1/1; base 1/1 |
-| codex | doca-perftest.negative.v1 | 51,385 | 39,389 | +11,996 | +30.46% | skill 1/1; base 1/1 |
-| codex | doca-perftest.negative.v2 | 36,568 | 47,783 | -11,215 | -23.47% | skill 1/1; base 1/1 |
-| ALL AGENTS | Dataset aggregate | 894,816 | 696,489 | +198,327 | +28.48% | skill 10/10; base 10/10 |
+| codex | All cases | 252,660 | 210,117 | +42,543 | +20.25% | skill 5/5; base 5/5 |
+| codex | doca-perftest.explicit-positive.v1 | 54,804 | 22,008 | +32,796 | +149.02% | skill 1/1; base 1/1 |
+| codex | doca-perftest.implicit-positive.v1 | 54,823 | 25,803 | +29,020 | +112.47% | skill 1/1; base 1/1 |
+| codex | doca-perftest.implicit-positive.v2 | 60,221 | 75,224 | -15,003 | -19.94% | skill 1/1; base 1/1 |
+| codex | doca-perftest.negative.v1 | 48,145 | 56,620 | -8,475 | -14.97% | skill 1/1; base 1/1 |
+| codex | doca-perftest.negative.v2 | 34,667 | 30,462 | +4,205 | +13.80% | skill 1/1; base 1/1 |
+| ALL AGENTS | Dataset aggregate | 252,660 | 210,117 | +42,543 | +20.25% | skill 5/5; base 5/5 |
 
 Prompt tokens include cached reads, so total tokens are `prompt + completion` (cached is not added twice). The Efficiency score uses `(prompt - cached) + completion`. Change is `100 * (with - without) / without`; negative means fewer tokens. N/A comparisons include their reason in the coverage column; coverage is never estimated.
 
@@ -100,25 +95,27 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 12 finding(s) |
+| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 17 finding(s) |
 | Tier 2 | Semantic deduplication | **PASSED WITH OBSERVATIONS** | 2 validator(s); 2 finding(s) |
-| Tier 3 | Live agent evaluation | **PASS** | 2 agent(s); 5 task(s) |
+| Tier 3 | Live agent evaluation | **PASS** | 1 agent(s); 5 task(s) |
 
 ## Findings and Observations
 
 <details>
 <summary>Show detailed findings and successful checks</summary>
 
-- **HIGH** DUPLICATE/duplicate: Duplicate content found within SKILL.md:
-  "## Examples" in SKILL.md (lines 22-27)
-  vs "## Example questions this skill answers well" in SKILL.md (lines 36-41) (`SKILL.md:22`)
 - **HIGH** DUPLICATE/duplicate: Duplicate content found across CAPABILITIES.md and TASKS.md:
   "## Drivers" in CAPABILITIES.md (lines 23-29)
-  vs "## select-driver" in TASKS.md (lines 31-37) (`CAPABILITIES.md:23`)
+  vs "## select-driver" in TASKS.md (lines 30-36) (`CAPABILITIES.md:23`)
+- **HIGH** DUPLICATE/duplicate: Duplicate content found across SKILL.md and TASKS.md:
+  "## Examples" in SKILL.md (lines 26-31)
+  vs "## Instructions" in SKILL.md (lines 32-39)
+  vs "## Example questions this skill answers well" in SKILL.md (lines 40-45)
+  vs "## point-to-point" in TASKS.md (lines 5-29) (`SKILL.md:26`)
 - **MEDIUM** QUALITY/quality_discoverability: Description uses first/second person (`skills/tools/doca-perftest/SKILL.md`)
 - **MEDIUM** SCHEMA/metadata_key_style: Metadata key 'doca_version' is not kebab-case (`skills/tools/doca-perftest/SKILL.md`)
 - **MEDIUM** SCHEMA/folder_hierarchy: Unexpected nesting depth for general skill (`skills/tools/doca-perftest`)
-- 9 additional finding(s) are available in the full evaluation artifacts.
+- 14 additional finding(s) are available in the full evaluation artifacts.
 
 </details>
 

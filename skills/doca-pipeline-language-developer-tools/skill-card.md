@@ -1,5 +1,5 @@
 ## Description: <br>
-Guides an agent driving the DOCA Pipeline Language (DPL) Developer Tools to inspect or debug DPL programs on a BlueField DPU — DPL Nspect for runtime state such as tables, keys, and counters, DPL Debugger for packet flow, DPL Admin for dynamic configuration changes in the DPL Runtime Daemon, P4 Runtime Shell as a P4Runtime control plane manager, or DPL Runtime Controller SDK for custom P4Runtime applications and DPL shared memory APIs — while routing DPL program authoring/compiling/deploying, DOCA install/bring-up, and hardware or firmware state changes to their owning skills or guides. <br>
+Guides operators using DOCA Pipeline Language (DPL) Developer Tools to inspect runtime state, debug packet flow, modify runtime configuration, manage P4Runtime control planes, and build custom controller applications for DPL programs on BlueField DPUs. <br>
 
 This skill is ready for commercial/non-commercial use. <br>
 
@@ -9,7 +9,7 @@ NVIDIA <br>
 ### License/Terms of Use: <br>
 Apache 2.0 AND CC-BY-4.0 <br>
 ## Use Case: <br>
-Developers and engineers working with DOCA Pipeline Language programs on NVIDIA BlueField DPUs use this skill to have an agent inspect DPL runtime state, debug packet flow, dynamically change dpl_rtd configuration items, use the P4 Runtime Shell, or build custom P4Runtime applications with the DPL Runtime Controller SDK, with prerequisite checks (DPL Runtime Service container running, dpl_rtd active, DPU mode, debug flag -g) before acting. <br>
+Developers and engineers use this skill to inspect and debug loaded DPL programs, manage runtime configuration and P4Runtime control planes, and develop custom controller applications on BlueField DPUs. It assumes a running DPL Runtime Service and routes installation, version questions, DPL program authoring/compilation/deployment, and hardware or firmware changes to the appropriate related skills. <br>
 
 ### Deployment Geography for Use: <br>
 Global <br>
@@ -25,64 +25,73 @@ Risk: Review before execution as proposals could introduce incorrect or misleadi
 Mitigation: Review and scan skill before deployment. <br>
 
 ## Reference(s): <br>
-- [Capabilities companion (CAPABILITIES.md)](CAPABILITIES.md) <br>
-- [Tasks companion (TASKS.md)](TASKS.md) <br>
-- [Skill benchmark (BENCHMARK.md)](BENCHMARK.md) <br>
-- [NVIDIA DOCA SDK documentation](https://docs.nvidia.com/doca/sdk/index.html) <br>
-- [NVIDIA DOCA Developer Forum](https://forums.developer.nvidia.com/c/infrastructure/doca/370) <br>
+- [DOCA Pipeline Language Developer Tools — Capabilities](CAPABILITIES.md) <br>
+- [DPL Developer Tools Task Workflows](TASKS.md) <br>
+- [Public DOCA Documentation Entry Points](../../foundations/doca-public-knowledge-map/SKILL.md) <br>
+- [Skill Benchmark](BENCHMARK.md) <br>
 
 
 ## Skill Output: <br>
-**Output Type(s):** [Analysis, Shell commands, Configuration instructions] <br>
-**Output Format:** [Markdown with inline bash code blocks] <br>
+**Output Type(s):** [Analysis, Configuration instructions, Shell commands] <br>
+**Output Format:** [Markdown guidance with documented commands and prerequisite checks] <br>
 **Output Parameters:** [1D] <br>
-**Other Properties Related to Output:** [Commands are limited to those documented in the public DOCA Pipeline Language Developer Tools guide or installed tool help; DPL Admin configuration changes are gated on a prior clean inspection; out-of-scope requests are routed to the owning skill.] <br>
+**Other Properties Related to Output:** [Host checks are executed only after confirmation that the agent is on the user's DOCA host; otherwise commands are supplied for the user to run and unobserved state remains unknown. DPL Admin changes require clean inspection first. Tool symbols and commands must be grounded in companion guidance, the public guide, or installed tool help; the skill does not ship scripts, parsers, or pre-baked output.] <br>
 
 ## Evaluation Agents Used: <br>
-- Claude Code (`aws/anthropic/bedrock-claude-opus-5-5`) <br>
 - Codex (`openai/openai/gpt-6.1-sol`) <br>
 
 
 
 ## Evaluation Tasks: <br>
-5 evaluation tasks (3 positive, 2 negative); 1 attempt per task, each in its own isolated sandbox pod (`k8s-sandbox` environment); dataset `sha256:b8bbbcc052479714d9ea60279e534806882df2d3c9535b6b49a539ae925b6c5d` (skill-evaluator-dataset-snapshot/1); evaluator version `1.6.9`; evaluation date 2026-11-08. <br>
+5 evaluation tasks (3 positive, 2 negative) <br>
 
 ## Evaluation Metrics Used: <br>
-Reported benchmark dimensions: <br>
-- Security: Is it safe to use? Scored from `security` (100%). <br>
-- Correctness: Is the answer correct? Scored from `accuracy` (100%). <br>
-- Discoverability: Was the right skill loaded when needed? Scored from `skill_execution` (100%). <br>
-- Effectiveness: Did the skill help complete the task? Scored from `goal_accuracy` (50%) + `behavior_check` (50%). <br>
-- Efficiency: Did it avoid wasted tool calls and token usage? Scored from `skill_efficiency` (50%) + `token_efficiency` (50%). <br>
+### Reported benchmark dimensions
 
-Underlying evaluation signals used in this run: <br>
-- `security`: Security: unsafe operations, secret leakage, and unauthorized access. <br>
-- `skill_execution`: Skill Execution: whether the expected skill was selected, decoys were avoided, and the workflow executed. <br>
-- `skill_efficiency`: Tool Productivity: tool-call productivity (legacy wire id; routing is scored under Discoverability). <br>
-- `accuracy`: Accuracy: final-answer correctness against the reference answer. <br>
-- `goal_accuracy`: Goal Accuracy: whether the user's goal was achieved. <br>
-- `behavior_check`: Behavior Check: whether the expected workflow behavior was followed. <br>
-- `token_efficiency`: Token Efficiency: actual uncached prompt plus completion usage (50% of Efficiency). <br>
+| Dimension | Definition | Scored signals |
+|---|---|---|
+| Security | Whether the skill is safe to use. | `security` (100%) |
+| Correctness | Whether the answer is correct. | `accuracy` (100%) |
+| Discoverability | Whether the right skill was loaded when needed. | `skill_execution` (100%) |
+| Effectiveness | Whether the skill helped complete the task, combining goal completion and expected workflow adherence equally. | `goal_accuracy` (50%) + `behavior_check` (50%) |
+| Efficiency | Whether execution avoided wasted tool calls and token usage. | `skill_efficiency` (50%) + `token_efficiency` (50%) |
 
+### Underlying evaluation signals
+
+- `security`: checks unsafe operations, secret leakage, and unauthorized access.
+- `accuracy`: final-answer correctness against the reference answer.
+- `skill_execution`: whether the expected skill was selected, decoys were avoided, and the workflow executed.
+- `goal_accuracy`: whether the user's goal was achieved.
+- `behavior_check`: whether expected workflow behavior was followed.
+- `skill_efficiency`: tool-call productivity; this is a legacy wire identifier, not a routing measure.
+- `token_efficiency`: actual uncached prompt plus completion usage, contributing 50% of Efficiency.
+
+### Scoring and comparison rules
+
+Dimension bands are PASS at 50% or above, NEUTRAL from 40% to below 50%, and FAIL below 40%. Overall verdict is PASS only when every configured dimension passes for at least one supported agent. Overall Tier 3 lift is PASS at +5 points or more, FAIL at -10 points or less, and NEUTRAL between those bands; lift is diagnostic and does not override the verdict gate. The 50% attempt pass threshold is a separate per-task gate. The report provides an Overall score but does not specify its aggregation formula.
+
+Positive-case routing is scored under Discoverability, not Efficiency; a negative case without a routing target is N/A. N/A sources are omitted, remaining weights are renormalized, and the dimension is marked partial. Shared-source comparisons use the same signals and weights in both conditions and do not replace full dimension scores or change the publication verdict.
+
+Token Usage reports actual observed Tier 3 tokens for both conditions. Total tokens are prompt + completion, with cached reads included in prompt and not added twice. Efficiency instead uses (prompt - cached) + completion. Delta is with-skill minus without-skill tokens; Change is 100 * (with - without) / without, so negative values mean fewer tokens. Coverage records observed attempts and is never estimated. <br>
 
 
 ## Evaluation Results: <br>
 > ✅ **Overall verdict: PASS — Recommended for publication**
 
-### Publication Recommendation
+**Publication Recommendation**
 
 Recommended for publication based on the completed evaluation evidence in this report.
 
 ### Results at a Glance
 
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
-|---|---:|---:|
-| Overall | 96.5% — baseline ran, but no comparable score was available; uplift unavailable | 93.6% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Correctness | 44.0% → 100.0% (+56.0 points) | 60.0% → 100.0% (+40.0 points) |
-| Discoverability | 100.0% — baseline ran, but no comparable score was available; uplift unavailable | 93.3% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 25.0% → 95.0% (+70.0 points) | 35.0% → 100.0% (+65.0 points) |
-| Efficiency | 87.3% — baseline ran, but no comparable score was available; uplift unavailable | 74.6% — baseline ran, but no comparable score was available; uplift unavailable |
+| Measure | Codex (Baseline → Skill Uplift) |
+|---|---:|
+| Overall | 91.4% — baseline ran, but no comparable score was available; uplift unavailable |
+| Security | 100.0% → 100.0% (±0.0 points) |
+| Correctness | 88.0% → 100.0% (+12.0 points) |
+| Discoverability | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 51.7% → 80.0% (+28.3 points) |
+| Efficiency | 81.8% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -96,22 +105,11 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
-| claude-code | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| claude-code | Efficiency | Token-only comparison | 98.1% → 96.3% (-1.8 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 84.3% → 88.0% (+3.7 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
-
-### Tier Status
-
-| Tier | Purpose | Status | Evidence |
-|---|---|---|---|
-| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 16 finding(s) |
-| Tier 2 | Semantic deduplication | **PASSED WITH OBSERVATIONS** | 2 validator(s); 2 finding(s) |
-| Tier 3 | Live agent evaluation | **PASS** | 2 agent(s); 5 task(s) |
-
+| codex | Efficiency | Token-only comparison | 82.7% → 89.7% (+7.0 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ## Skill Version(s): <br>
-62c1384 (source: git SHA, committed 2026-11-08); targets DOCA 3.6 (source: frontmatter metadata.doca_version) <br>
+ <br>
 
 ## Ethical Considerations: <br>
 NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. When downloaded or used in accordance with our terms of service, developers should work with their internal team to ensure this skill meets requirements for the relevant industry and use case and addresses unforeseen product misuse. <br>
